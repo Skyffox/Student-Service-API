@@ -1,71 +1,69 @@
+"""
+Request handlers for the student API, referenced by operationId in swagger/swagger.yaml.
+
+The handlers only translate the request; the storage backend decides the response. The backend is TinyDB unless
+the STUDENT_SERVICE_BACKEND environment variable is set to "mongodb".
+"""
+
+import os
+from typing import Tuple, Union
+
 import connexion
-import six
 
-from swagger_server.models.student import Student  # noqa: E501
-from swagger_server import util
-from swagger_server.service import student_service
+from swagger_server.models.student import Student
+
+if os.environ.get("STUDENT_SERVICE_BACKEND", "").lower() == "mongodb":
+    from swagger_server.service import student_service_mongodb as student_service
+else:
+    from swagger_server.service import student_service
 
 
-def add_student(body):  # noqa: E501
-    """Add a new student
+def add_student(body: Union[dict, bytes]) -> Tuple[Union[str, int], int]:
+    """Add a new student.
 
-     # noqa: E501
+    Args:
+        body: The student that needs to be added.
 
-    :param body: Student object that needs to be added
-    :type body: dict | bytes
-
-    :rtype: str
+    Returns:
+        The id of the new student, or an error message, with the HTTP status.
     """
     if connexion.request.is_json:
-        body = Student.from_dict(connexion.request.get_json())  # noqa: E501
+        body = Student.from_dict(connexion.request.get_json())
     return student_service.add_student(body)
 
 
-def delete_student(student_id):  # noqa: E501
-    """delete_student
+def delete_student(student_id: int) -> Tuple[Union[str, int], int]:
+    """Delete a student.
 
-     # noqa: E501
+    Args:
+        student_id: The id of the student to delete.
 
-    :param student_id: ID of student to return
-    :type student_id: int
-
-    :rtype: Student
+    Returns:
+        The id of the deleted student, or an error message, with the HTTP status.
     """
-    res = student_service.delete_student(student_id)
-    if res:
-        return res
-    return 'Not Found', 404
+    return student_service.delete_student(student_id)
 
 
-def get_student_by_id(student_id, subject=None):  # noqa: E501
-    """Find student by ID
+def get_student_by_id(student_id: int, subject: Union[str, None] = None) -> Tuple[Union[str, Student], int]:
+    """Find a student by id.
 
-    Returns a single student # noqa: E501
+    Args:
+        student_id: The id of the student to return.
+        subject: If given, only return the student when it has a grade for this subject.
 
-    :param student_id: ID of student to return
-    :type student_id: int
-    :param subject: The subject name
-    :type subject: str
-
-    :rtype: Student
+    Returns:
+        The student, or an error message, with the HTTP status.
     """
-    res = student_service.get_student_by_id(student_id, subject=subject)
-    if res:
-        return res
-    return 'Not Found', 404
+    return student_service.get_student_by_id(student_id, subject=subject)
 
 
-def get_student_by_last_name(last_name):    # noqa: E501
-    """Find student by last name
+def get_student_by_last_name(last_name: str) -> Tuple[Union[str, Student], int]:
+    """Find a student by last name.
 
-    Returns a single student # noqa: E501
+    Args:
+        last_name: The last name of the student to return.
 
-    :param last_name: last name of student to return
-    :type last_name: string
-
-    :rtype: Student
+    Returns:
+        The student, or an error message, with the HTTP status.
     """
-    res = student_service.get_student_by_last_name(last_name)
-    if res:
-        return res
-    return 'Not Found', 404
+    return student_service.get_student_by_last_name(last_name)

@@ -1,64 +1,27 @@
-# Byte-compiled / optimized / DLL files
+# Python bytecode
 __pycache__/
 *.py[cod]
-*$py.class
 
-# C extensions
-*.so
+# Virtual environments (the README creates .venv)
+.venv/
+venv/
 
-# Distribution / packaging
-.Python
-env/
+# Packaging output of setup.py
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
 *.egg-info/
-.installed.cfg
-*.egg
+.eggs/
 
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
+# Test runs: tox, coverage and nose
 .tox/
 .coverage
 .coverage.*
-.cache
-nosetests.xml
+htmlcov/
 coverage.xml
-*,cover
-.hypothesis/
-venv/
-.python-version
+nosetests.xml
 
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
+# Server and tool logs
 *.log
 
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-target/
-
-#Ipython Notebook
-.ipynb_checkpoints
+# Editor settings
+.vscode/

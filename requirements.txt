@@ -1,7 +1,12 @@
-names == 0.3.0
 connexion == 2.6.0
 python_dateutil == 2.8.1
-typing == 3.7.4.1
 swagger-ui-bundle == 0.0.6
 tinydb == 3.15.2
 Werkzeug == 0.16.1
+
+# Transitive dependencies pinned to versions that work with Connexion 2.6 on Python 3.8; left unpinned, pip installs
+# releases that need a newer Python or changed their API.
+jsonschema == 3.2.0
+MarkupSafe == 2.0.1  # Jinja2 2.11 (required by Flask 1.1) imports soft_unicode, removed in MarkupSafe 2.1
+openapi-spec-validator == 0.2.9
+setuptools < 81  # Connexion 2.6 imports pkg_resources, which newer setuptools versions no longer ship
